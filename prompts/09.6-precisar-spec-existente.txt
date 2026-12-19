@@ -6,8 +6,8 @@ CONTEXTO
 Durante la implementación de SPEC003 apareció un caso que la Spec no resuelve:
 NB-1001 tiene dos precios en conflicto, 899.990 y 949.990, y con un precio
 máximo de 920.000 uno cumple el filtro y el otro no. La decisión ya está
-tomada: el producto aparece, con el aviso de conflicto e indicando cuál de sus
-precios cumple el filtro.
+tomada: el producto aparece entre los resultados y cuenta en el total, con el
+aviso de conflicto e indicando cuál de sus precios cumple el filtro.
 
 ENTRADA
 La spec.md, el plan.md y el tasks.md de SPEC003.

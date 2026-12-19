@@ -15,7 +15,7 @@ Supongamos que ProductChat ya está funcionando, pero después de utilizarlo que
 
 La segunda mejora está formulada a propósito como la diría un usuario: es vaga y no se puede verificar. La dejamos así para ver más adelante cómo Clarify y la checklist la convierten en requisitos comprobables. En lugar de pedir directamente a la IA que modifique el código, comenzamos una nueva iteración.
 
-> **Nota sobre los identificadores.** Spec Kit crea un directorio por cada especificación, numerado en el orden en que se generan. En este material llamamos `SPEC001` a la especificación inicial de ProductChat y `SPEC002` a la de esta segunda iteración. El nombre exacto del directorio depende de la versión de Spec Kit; comprueba cómo los nombra la tuya y sustituye la referencia donde corresponda.
+> **Nota sobre los identificadores.** Spec Kit crea un directorio por cada especificación, numerado en el orden en que se generan. En este material llamamos `SPEC001` a la especificación inicial de ProductChat y `SPEC002` a la de esta segunda iteración. El nombre exacto del directorio depende de la versión de Spec Kit; comprueba cómo los nombra la tuya y sustituye la referencia donde corresponda. Dentro de cada Spec, los identificadores son locales y empiezan en 1 (`RF1`, `CA1`…). Para citar un requisito de otra Spec se antepone su número: `SPEC001: CA1`. Así dos Specs creadas en paralelo no chocan (módulo 11).
 
 ## 1. Crear la nueva especificación
 
@@ -50,6 +50,9 @@ declare explícitamente qué comportamiento existente se mantiene intacto.
 RESTRICCIONES
 Mantén sin cambios el comportamiento existente que no esté afectado
 explícitamente por estos requisitos. No reescribas la especificación anterior.
+Identifica historias, requisitos, reglas, casos límite y criterios con HU, RF,
+RN, CL y CA, numerados desde 1 dentro de esta Spec; cita los de otras Specs
+con su prefijo (SPEC001: CA1).
 
 CRITERIO DE ACEPTACIÓN
 La nueva especificación puede leerse junto a la anterior sin contradecirla, y
@@ -84,6 +87,9 @@ Una especificación nueva y separada, SPEC002, que describa solo estos cambios.
 RESTRICCIONES
 Mantén sin cambios la búsqueda de productos, la normalización del catálogo y el
 tratamiento de los SKU en conflicto. No reescribas SPEC001.
+Identifica historias, requisitos, reglas, casos límite y criterios con HU, RF,
+RN, CL y CA, numerados desde 1 dentro de esta Spec; cita los de otras Specs
+con su prefijo (SPEC001: CA1).
 
 CRITERIO DE ACEPTACIÓN
 Los criterios de aceptación de SPEC001 siguen cumpliéndose sin modificación.
@@ -216,6 +222,8 @@ El plan enumera qué partes del sistema no toca.
 
 Esta instrucción es importante porque evita que una mejora localizada provoque un rediseño innecesario de partes del sistema que ya funcionan.
 
+El mismo cambio no cuesta lo mismo en todos los proyectos: depende de la arquitectura que ya existe. En la corrida de prueba, la página de inicio fue un ajuste dentro de la interfaz en el proyecto que ya era una aplicación web. En el que era una aplicación de terminal, se convirtió en una aplicación web nueva, con otro framework, decidida en Clarify por la opción recomendada del agente. Si un cambio pequeño obliga a cambiar el stack, esa decisión debe tomarla una persona, no la opción recomendada.
+
 ## 4. Generar, analizar e implementar
 
 A partir de aquí repetimos el ciclo normal:
@@ -231,6 +239,8 @@ Validación
 ```
 
 `Tasks` descompone la modificación en trabajo ejecutable. `Analyze` comprueba que la nueva especificación, el Plan y las tareas sean consistentes con los artefactos existentes. Finalmente, `Implement` realiza los cambios y verifica las tareas.
+
+En la versión 1.4.0, `/speckit-implement` revisa los checklists de la Spec y se detiene si quedan casillas sin marcar. El de experiencia de usuario del `08.2` solo se puede responder con la aplicación funcionando, así que es normal: confirma que quieres seguir y completa el checklist en la validación.
 
 Si durante la validación aparecen nuevas necesidades, iniciamos otra iteración:
 

@@ -83,7 +83,8 @@ esta es la primera etapa del ciclo.
 
 SALIDA ESPERADA
 El archivo de Constitución del proyecto, normalmente
-.specify/memory/constitution.md, corto, accionable y en lenguaje claro.
+.specify/memory/constitution.md, corto (una o dos frases por principio, sin
+secciones de justificación), accionable y en lenguaje claro.
 Sin decisiones sobre lenguajes, frameworks, modelos de IA, arquitectura ni
 tecnologías concretas.
 
@@ -109,8 +110,9 @@ PRINCIPIOS
    absolutas, credenciales ni secretos en el código.
 
 CRITERIO DE ACEPTACIÓN
-La Constitución resultante cabe en una página, contiene los ocho principios sin
-añadir otros, y ninguno de ellos menciona una tecnología concreta.
+La Constitución resultante cabe en una página (unas 60 líneas), contiene los
+ocho principios sin añadir otros, y ninguno de ellos menciona una tecnología
+concreta.
 ```
 
 > Este prompt está en `prompts/02.1-constitution.txt`, listo para copiar. Si lo modificas, hazlo allí: ese archivo es la versión de referencia.

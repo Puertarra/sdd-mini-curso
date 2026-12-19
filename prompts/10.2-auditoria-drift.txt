@@ -11,14 +11,16 @@ para reproducir cada comportamiento con SKU concretos.
 ENTRADA
 .specify/memory/constitution.md, las Specs de specs/ con sus planes y tareas,
 el código, las pruebas, CLAUDE.md, el historial de la rama actual (git log y
-git diff main...HEAD) y, si existe, el informe de una auditoría anterior.
+git diff main...HEAD) y, si existe, el informe anterior (el
+auditoria-drift-NN.md de número más alto).
 
 SALIDA ESPERADA
-Un informe con hallazgos numerados D-01, D-02… Cada uno indica dirección
-(Spec → código o código → Spec), severidad, requisito afectado, comportamiento
-observado, SKU que lo reproduce, evidencia con rutas y líneas, e impacto. Si
-hay un informe anterior, agrega el estado de cada hallazgo previo: resuelto,
-pendiente o no verificable.
+Un informe en auditoria-drift-NN.md, en la raíz del proyecto, con NN el
+siguiente número libre (01 la primera vez), con hallazgos numerados D-01,
+D-02… Cada uno indica dirección (Spec → código o código → Spec), severidad,
+requisito afectado, comportamiento observado, SKU que lo reproduce, evidencia
+con rutas y líneas, e impacto. Si hay un informe anterior, agrega el estado de
+cada hallazgo previo: resuelto, pendiente o no verificable.
 
 QUÉ BUSCAR
 Spec → código: requisitos y criterios de aceptación que el código ya no
@@ -27,7 +29,9 @@ respalda. Revisa en especial stock, precios, categorías y conflictos de SKU.
 
 RESTRICCIONES
 Distingue lo que ejecutaste de lo que solo leíste en el código. Si no puedes
-determinar qué requisito está vigente, regístralo como ambigüedad.
+determinar qué requisito está vigente, regístralo como ambigüedad. Una tarea
+abierta de una Spec anterior que cumple una Spec posterior no es un hallazgo:
+anótala como nota, con la tarea que la cumple.
 
 CRITERIO DE ACEPTACIÓN
 Cada hallazgo se reproduce con el SKU que cita, y ninguno es genérico del

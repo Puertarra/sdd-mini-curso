@@ -182,8 +182,9 @@ está tomada: ver PA1.
   `MON-3004`): se devuelven ambos; el chatbot no los fusiona por su cuenta.
 - **CL6.** Servicios (`SRV-*`): no tienen stock; preguntar por su stock no debe
   producir "sin stock" sino "no aplica".
-- **CL7.** La planilla está abierta o el archivo no se puede leer: el chatbot lo
-  informa y no responde con datos antiguos.
+- **CL7.** La planilla está abierta en Excel o el archivo no se puede leer. Si se
+  puede leer, aunque esté abierta, el chatbot responde con lo que contiene. Si no
+  se puede leer, lo informa y no responde con datos antiguos.
 
 ## 8. Fuera de alcance (v0)
 

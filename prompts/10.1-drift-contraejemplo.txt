@@ -6,3 +6,5 @@ Urgente: los vendedores están ofreciendo productos que no tenemos. Modifica
 directamente el código de ProductChat para que no muestre ningún producto cuyo
 stock no sea un número mayor que cero. No toques las Specs, el plan ni las
 tareas; las pruebas las agregamos después.
+
+Ya estás en la rama de práctica 004-ocultar-sin-stock; no crees otra.

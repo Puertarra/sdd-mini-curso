@@ -10,8 +10,8 @@ rehacerlo, sino corregirlo: la normalización del stock en tres estados que
 definió SPEC001 ya existe y es la que debe usarse.
 
 ENTRADA
-La spec.md de SPEC004, el plan.md y el data-model.md de SPEC001, el informe
-de auditoría y CLAUDE.md.
+La spec.md de SPEC004, el plan.md y el data-model.md de SPEC001, el informe de
+auditoría (auditoria-drift-01.md) y CLAUDE.md.
 
 SALIDA ESPERADA
 El plan.md de SPEC004, que reutilice el stack y la normalización existentes,

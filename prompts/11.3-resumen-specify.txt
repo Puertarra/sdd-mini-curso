@@ -25,6 +25,9 @@ ni a seleccionar productos. Si una regla de las Specs anteriores no alcanza
 para decidir cómo presentar un caso, regístralo como pregunta abierta; no
 inventes una regla nueva. Fuera de alcance: enviar el correo, redactar el
 mensaje completo y modificar el catálogo.
+Identifica historias, requisitos, reglas, casos límite y criterios con HU, RF,
+RN, CL y CA, numerados desde 1 dentro de esta Spec; cita los de otras Specs
+con su prefijo (SPEC001: CA1).
 
 CRITERIO DE ACEPTACIÓN
 La Spec define cómo aparecen NB-1001, con dos precios en conflicto, y

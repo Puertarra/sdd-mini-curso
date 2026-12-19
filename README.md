@@ -143,11 +143,12 @@ uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1
 ```
 
 > ⚠️ **Verifica la versión antes de instalar.** Todo el material está fijado a la v1.4.0 y
-> comprobado contra ella. Spec Kit se desarrolla rápido, y la forma de invocar sus operaciones no
-> es estable: en la 1.4.0 depende del agente, y no coincide con la notación que usa su propia
-> documentación. Revisa las releases del repositorio antes de instalar. Si eliges una versión
-> distinta de la v1.4.0, los prompts de `prompts/` pueden necesitar ajustes; el módulo `00` explica
-> cómo comprobar los nombres reales de tu instalación.
+> comprobado contra ella con Claude Code y con Codex, en una corrida completa de los trece módulos.
+> Spec Kit se desarrolla rápido, y la forma de invocar sus operaciones no es estable: en la 1.4.0
+> depende del agente, y no coincide con la notación que usa su propia documentación. Revisa las
+> releases del repositorio antes de instalar. Si eliges una versión distinta de la v1.4.0, los
+> prompts de `prompts/` pueden necesitar ajustes; el módulo `00` explica cómo comprobar los nombres
+> reales de tu instalación.
 
 En la v1.4.0, las operaciones se invocan así:
 

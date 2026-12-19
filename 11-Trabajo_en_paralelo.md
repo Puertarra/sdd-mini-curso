@@ -71,6 +71,8 @@ El primero es la **Spec activa**. Spec Kit guarda en `.specify/feature.json` cu�
 
 El segundo es la **numeración**. Spec Kit asigna a cada Spec el siguiente número libre que encuentra en la carpeta `specs/` de la rama donde se ejecuta. Una rama creada desde `main` no contiene las Specs que viven en otras ramas, así que dos Specs creadas en ramas distintas reciben el mismo número, 005. El choque aparece recién al integrar.
 
+Lo mismo pasaría con los identificadores si fueran correlativos en todo el proyecto: dos Specs redactadas en paralelo empezarían en el mismo RF. Por eso cada Spec numera los suyos desde 1 y cita los de otras con su prefijo (SPEC001: CA1).
+
 La salida más simple es que el coordinador cree las dos Specs, una después de la otra, en el directorio principal, y que fije en el prompt el directorio de cada una en lugar de dejar que Spec Kit elija el número. La versión 1.4.0 respeta el directorio si se lo indicas como `SPECIFY_FEATURE_DIRECTORY`, y los dos prompts lo hacen. Cada Spec, en su rama:
 
 ```bash
@@ -104,6 +106,9 @@ ni a seleccionar productos. Si una regla de las Specs anteriores no alcanza
 para decidir cómo exportar un caso, regístralo como pregunta abierta; no
 inventes una regla nueva. Un resultado vacío no genera archivo y se avisa.
 Fuera de alcance: otros formatos, enviar el archivo y modificar el catálogo.
+Identifica historias, requisitos, reglas, casos límite y criterios con HU, RF,
+RN, CL y CA, numerados desde 1 dentro de esta Spec; cita los de otras Specs
+con su prefijo (SPEC001: CA1).
 
 CRITERIO DE ACEPTACIÓN
 La Spec define cómo se exportan NB-1001, con dos precios en conflicto, y
@@ -149,6 +154,9 @@ ni a seleccionar productos. Si una regla de las Specs anteriores no alcanza
 para decidir cómo presentar un caso, regístralo como pregunta abierta; no
 inventes una regla nueva. Fuera de alcance: enviar el correo, redactar el
 mensaje completo y modificar el catálogo.
+Identifica historias, requisitos, reglas, casos límite y criterios con HU, RF,
+RN, CL y CA, numerados desde 1 dentro de esta Spec; cita los de otras Specs
+con su prefijo (SPEC001: CA1).
 
 CRITERIO DE ACEPTACIÓN
 La Spec define cómo aparecen NB-1001, con dos precios en conflicto, y
@@ -175,6 +183,8 @@ En ProductChat aparecen con facilidad, porque el catálogo está lleno de casos 
 | `SRV-5001` | Servicio: el stock no aplica | escribe stock 0 | no menciona el stock |
 
 En los tres casos, el cliente recibe un correo que no coincide con la planilla del vendedor. Y en los tres, una de las dos capacidades redefinió una regla que ya tenía dueño: RN5 y CL5 de SPEC001, y la regla de servicios de SPEC004.
+
+En la corrida de prueba no apareció ninguno de los tres, porque `11.2` y `11.3` obligan a citar la regla dueña. Apareció otro, más sutil: qué cuenta como resultado mostrado. Un producto que el filtro de precio deja fuera, como `MON-3002` en «Monitores con máximo 250.000», el CSV lo exportaba como fila y el resumen lo mencionaba solo como aviso. Ninguna Spec define ese término, así que no tenía dueño. Un concepto sin dueño lo decide el coordinador y lo asigna a una Spec antes de seguir.
 
 Para revisar las dos Specs no hace falta cambiar de rama. Git permite leer un archivo de otra rama directamente:
 
@@ -205,9 +215,10 @@ dice la Spec dueña de la regla, SKU que lo reproduce y propuesta de
 resolución.
 
 QUÉ BUSCAR
-Reglas redefinidas en una Spec consumidora. Casos que una Spec trata y la
-otra no. En especial: precios en conflicto, stock vacío, servicios y
-productos duplicados bajo dos SKU.
+Reglas redefinidas en una Spec consumidora. Casos que una Spec trata y la otra
+no. En especial: precios en conflicto, stock vacío, servicios y productos
+duplicados bajo dos SKU. Conceptos que las dos usan y ninguna Spec define,
+como qué cuenta como resultado mostrado.
 
 RESTRICCIONES
 No cambies de rama ni edites archivos. Distingue un conflicto confirmado de
@@ -228,124 +239,26 @@ Si el borrador del CSV exporta solo el primer precio de `NB-1001`, el responsabl
 
 Si al revisar descubres que las dos capacidades necesitan algo que el resultado de consulta todavía no entrega, por ejemplo un campo que indique el estado de stock ya interpretado, eso no lo resuelve ninguno de los dos agentes. Es un cambio en el componente común, y se hace primero, con un solo responsable, antes de que los consumidores lo usen.
 
-## Planificar e implementar
+## Planificar, implementar e integrar
 
-Las dependencias determinan qué puede avanzar a la vez:
+Con las Specs revisadas, el resto es el ciclo que ya conoces, una vez por Spec y en su rama: `/speckit-plan` (`prompts/04.1-plan.txt`), `/speckit-tasks` (`05.1`), `/speckit-analyze` (`06.1`) y `/speckit-implement` (`07.1`).
 
-```text
-SPEC001 + SPEC003 + SPEC004, integradas y verificadas en main
-                        ↓
-            Resultado de consulta común
-                ┌───────┴───────┐
-                ↓               ↓
-           SPEC005           SPEC006
-        exportar CSV      resumen correo
-                └───────┬───────┘
-                        ↓
-           Integración y pruebas conjuntas
-```
-
-Con las Specs revisadas, cada agente planifica la suya:
-
-```text
-/speckit-plan
-
-ROL
-Actúa como arquitecto de una sola capacidad dentro de un equipo. Planificas
-tu Spec; no tocas el trabajo del otro agente.
-
-CONTEXTO
-Trabajas en la rama y la carpeta que te asignó el coordinador. Tu capacidad
-consume el resultado de consulta que ya construye ProductChat.
-
-ENTRADA
-La spec.md de tu Spec, revisada después de la revisión cruzada, la tabla de
-distribución del coordinador, el plan.md de SPEC001 y CLAUDE.md.
-
-SALIDA ESPERADA
-El plan.md de tu Spec, que reutilice el stack y el resultado de consulta
-existentes, liste los archivos que vas a crear o modificar y defina las
-pruebas con los SKU de tus criterios de aceptación.
-
-RESTRICCIONES
-Modifica solo los archivos que la tabla te asigna. Si necesitas cambiar un
-componente compartido, informa al coordinador en lugar de hacerlo. No
-reimplementes la selección de productos.
-
-CRITERIO DE ACEPTACIÓN
-Todos los archivos del plan están en tu columna de la tabla de distribución.
-```
-
-> Este prompt está en `prompts/11.5-plan-agente.txt`, listo para copiar. Si lo modificas, hazlo allí: ese archivo es la versión de referencia.
-
-Después, cada uno sigue con Tareas, Analyze e Implementación usando `prompts/05.1-tasks.txt`, `prompts/06.1-analyze.txt` y `prompts/07.1-implement.txt`, sobre su propia Spec. Al terminar, entrega sus commits, los archivos que modificó, las pruebas que ejecutó y lo que quedó pendiente. Decir "terminé" sin esa evidencia no habilita la integración.
-
-### Un directorio o dos
-
-Una rama no es una copia de los archivos. Dos agentes que trabajan en el mismo directorio comparten los archivos y la Spec activa, y cualquier cambio de rama de uno afecta al otro.
-
-Con un solo directorio, lo razonable es paralelizar la revisión, que es solo lectura, e implementar una capacidad después de la otra. Ya obtienes buena parte del beneficio: las Specs se revisaron juntas antes de escribir código.
-
-Para implementar realmente en paralelo, cada agente necesita su propio directorio. Git lo permite con **worktrees**: carpetas distintas del mismo repositorio, cada una con su rama. Y como cada worktree tiene su propio `.specify/feature.json`, cada agente mantiene su propia Spec activa. Desde el directorio principal, en `main` y sin cambios pendientes:
+Tres cosas cambian. Cada agente modifica solo los archivos que la tabla de distribución le asigna; si necesita tocar un componente compartido, te avisa. Al terminar entrega commits, archivos modificados, pruebas ejecutadas y pendientes; "terminé" sin esa evidencia no habilita la integración. Y dos agentes en el mismo directorio comparten archivos y Spec activa: con un solo directorio, implementa una capacidad después de la otra; para hacerlo en paralelo, cada agente necesita su propio worktree:
 
 ```bash
 git worktree add ../ProductChat-csv 005-exportar-csv
 git worktree add ../ProductChat-resumen 006-resumen-correo
-git worktree list
 ```
 
-Cada agente abre su sesión en su carpeta. Es una ampliación opcional: la actividad se puede completar entera con un solo directorio.
-
-## Integrar por orden de riesgo
-
-Las dos ramas no dependen una de la otra, así que el orden lo decide el riesgo. El resumen solo produce texto; la exportación escribe archivos en disco, lo que agrega nombres, rutas y permisos que pueden fallar. Conviene integrar primero lo de menor riesgo, verificar, y recién entonces lo siguiente:
+Integra primero lo de menor riesgo, el resumen, y ejecuta las pruebas después de cada merge:
 
 ```bash
 git switch main
-git merge 006-resumen-correo
+git merge 006-resumen-correo   # pruebas
+git merge 005-exportar-csv     # pruebas otra vez
 ```
 
-Ejecuta las pruebas. Si pasan:
-
-```bash
-git merge 005-exportar-csv
-```
-
-Y otra vez las pruebas, ahora con las dos capacidades juntas. Si el segundo merge produce conflictos, se resuelven según las Specs, conservando el trabajo válido de ambas ramas. Nunca eligiendo en bloque la versión de una, ni borrando pruebas para que pasen.
-
-```text
-ROL
-Actúa como coordinador de la integración. Integras ramas ya verificadas, una
-por vez; no amplías el alcance de ninguna.
-
-CONTEXTO
-SPEC005 y SPEC006 están implementadas en sus ramas, cada una con sus pruebas
-aprobadas. Hay que llevarlas a main sin romper lo que ya funciona.
-
-ENTRADA
-Las ramas de SPEC005 y SPEC006, la tabla de distribución y los informes de
-pruebas de cada agente.
-
-SALIDA ESPERADA
-Un orden de integración justificado por dependencias y por riesgo, la
-integración rama por rama con las pruebas ejecutadas después de cada merge,
-y un informe con commits, conflictos resueltos y pendientes.
-
-RESTRICCIONES
-Confirma que main está limpio antes de empezar. No integres la segunda rama
-hasta que la primera pase las pruebas. Si aparece un conflicto, resuélvelo
-según las Specs; no elijas en bloque la versión de una rama ni elimines
-pruebas para que pasen.
-
-CRITERIO DE ACEPTACIÓN
-En main, la consulta "Notebooks con precio máximo 1.000.000" produce el
-mismo resultado en el CSV y en el resumen: NB-1001 con sus dos precios y el
-aviso de conflicto, y NB-1015.
-```
-
-> Este prompt está en `prompts/11.6-integracion.txt`, listo para copiar. Si lo modificas, hazlo allí: ese archivo es la versión de referencia.
-
-Si usaste worktrees, retíralos con `git worktree remove` solo cuando no tengan cambios pendientes.
+Si un merge produce conflictos, se resuelven según las Specs, sin elegir en bloque la versión de una rama ni borrar pruebas. Retira los worktrees con `git worktree remove` solo cuando no tengan cambios pendientes. Si quieres delegar la planificación de cada agente o la integración, usa `prompts/11.5-plan-agente.txt` y `prompts/11.6-integracion.txt`.
 
 ## Actividad práctica
 

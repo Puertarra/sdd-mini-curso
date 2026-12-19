@@ -12,12 +12,14 @@ además la pregunta abierta PA2 de la servilleta: cuando el vendedor pregunta
 qué productos "tienen", pregunta por lo que se puede vender hoy.
 
 ENTRADA
-La spec.md de SPEC001, el informe de auditoría, .specify/memory/constitution.md
-y catalogo_productos.xlsx.
+La spec.md de SPEC001, el informe de auditoría (auditoria-drift-01.md),
+.specify/memory/constitution.md y catalogo_productos.xlsx.
 
 SALIDA ESPERADA
 La spec.md de la nueva Spec, que referencie a SPEC001 y SPEC003 y declare de
-forma explícita qué criterios de aceptación de SPEC001 cambian.
+forma explícita qué criterios de aceptación de SPEC001 cambian y qué cláusulas
+de otras Specs deja sin efecto, incluidas las de no regresión (por ejemplo,
+las que exigen cumplir los criterios de SPEC001 sin modificación).
 
 REGLAS YA DECIDIDAS
 - Sin stock (0 o "agotado"): el producto no aparece en las respuestas.
@@ -25,11 +27,16 @@ REGLAS YA DECIDIDAS
 - Stock no informado (celda vacía): aparece, con un aviso.
 - Servicios: el stock no aplica y nunca los oculta.
 - Las reglas valen para todas las consultas, con o sin filtros.
+- Una consulta directa por el SKU de un producto oculto responde que no hay
+  resultados, sin decir que el producto no existe ni mostrar sus atributos.
 
 RESTRICCIONES
 Inspecciona el código existente y distingue lo que ya cumple la regla de lo
 que hay que corregir. No aceptes un comportamiento solo porque ya está
 implementado. Fuera de alcance: modificar el catálogo y gestionar inventario.
+Identifica historias, requisitos, reglas, casos límite y criterios con HU, RF,
+RN, CL y CA, numerados desde 1 dentro de esta Spec; cita los de otras Specs
+con su prefijo (SPEC001: CA1).
 
 CRITERIO DE ACEPTACIÓN
 La Spec actualiza CA1 de SPEC001: "¿qué notebooks tienen 32 GB de RAM?" pasa

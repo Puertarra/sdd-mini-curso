@@ -12,10 +12,12 @@ ENTRADA
 .specify/memory/constitution.md, los plan.md de specs/ y el código del proyecto.
 
 SALIDA ESPERADA
-CLAUDE.md (o AGENTS.md) en la raíz, de una página como máximo, con: propósito
-del sistema en dos líneas, stack vigente, organización del código, dónde se
-normaliza el catálogo, comandos comprobados para ejecutar y probar, y la
-convención de ramas y commits por Spec.
+CLAUDE.md (o AGENTS.md) en la raíz, de una página como máximo (unas 60
+líneas), con: propósito del sistema en dos líneas, stack vigente, organización
+del código, dónde se normaliza el catálogo, comandos comprobados para ejecutar
+y probar, y la convención de ramas y commits por Spec, incluido el modo de
+trabajo con las Specs: un cambio a algo ya entregado va en una Spec nueva y
+las anteriores no se editan.
 
 RESTRICCIONES
 Referencia la Constitución y la carpeta specs/; no copies su contenido. Si no

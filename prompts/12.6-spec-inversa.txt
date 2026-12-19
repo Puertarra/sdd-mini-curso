@@ -23,6 +23,9 @@ caracterización.
 RESTRICCIONES
 No conviertas una anomalía accidental en requisito. No declares confirmado
 lo que solo respondió una simulación. No generes plan, tareas ni código.
+Identifica historias, requisitos, reglas, casos límite y criterios con HU, RF,
+RN, CL y CA, numerados desde 1 dentro de esta Spec; cita los de otras Specs
+con su prefijo (SPEC001: CA1).
 
 CRITERIO DE ACEPTACIÓN
 Cada requisito vigente remite a una prueba que pasa, y cada anomalía de

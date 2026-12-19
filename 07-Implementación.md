@@ -215,7 +215,13 @@ Cada una de estas preguntas tiene una respuesta correcta que podemos comprobar a
 
 Esta validación permite detectar problemas que las verificaciones automáticas pueden no haber identificado, especialmente relacionados con interacción, presentación y experiencia de usuario.
 
+> **Las pruebas en verde no prueban que la aplicación funcione.** En la corrida de prueba del curso pasó tres veces seguidas: 95 de 95 pruebas con una aplicación que no respondía ninguna consulta, porque el modelo de lenguaje estaba simulado en todas las pruebas; 124 de 124 con dos regresiones visibles en la interfaz; y 174 de 174 con una interfaz web que ignoraba el filtro recién implementado. Las pruebas comprueban lo que el agente decidió probar, y el mismo agente escribió el código. Cuando una prueba falla, el agente también puede ajustar la prueba a su implementación en vez de corregir el código: revisa el diff de las pruebas, no solo su resultado.
+
+Una comprobación que se suele pasar por alto: el código de producción no debe leer nada de `specs/`. En la corrida, una de las aplicaciones cargaba un esquema desde la carpeta de la Spec y dejó de arrancar cuando esa carpeta no estaba (módulo 12).
+
 ## La implementación no termina el ciclo
+
+Cuando la validación pasa, actualiza a mano el campo `Status` del encabezado de `spec.md`, de `Draft` a `Implementada`. Spec Kit no lo hace, y una Spec que sigue diciendo `Draft` confunde a quien la audite después (módulo 10).
 
 **Implement es la última etapa de esta primera vuelta, pero no necesariamente el final del desarrollo.**
 

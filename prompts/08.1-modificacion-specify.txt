@@ -22,6 +22,9 @@ declare explícitamente qué comportamiento existente se mantiene intacto.
 RESTRICCIONES
 Mantén sin cambios el comportamiento existente que no esté afectado
 explícitamente por estos requisitos. No reescribas la especificación anterior.
+Identifica historias, requisitos, reglas, casos límite y criterios con HU, RF,
+RN, CL y CA, numerados desde 1 dentro de esta Spec; cita los de otras Specs
+con su prefijo (SPEC001: CA1).
 
 CRITERIO DE ACEPTACIÓN
 La nueva especificación puede leerse junto a la anterior sin contradecirla, y

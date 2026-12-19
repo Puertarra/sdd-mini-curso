@@ -81,7 +81,7 @@ Cada Spec nueva se desarrolla en su propia rama y se integra en `main` solo cuan
 git switch -c 003-filtros-catalogo
 ```
 
-Es una convención nuestra, no de Spec Kit. En la versión 1.4.0, `/speckit-specify` **no crea ramas**: eso solo ocurre si instalas la extensión `git`, que dejamos fuera del curso. Tampoco las necesita para funcionar: Spec Kit recuerda cuál es la Spec activa en `.specify/feature.json`, no por el nombre de la rama. Por eso la rama la creas tú, antes de ejecutar `/speckit-specify`.
+Es una convención nuestra, no de Spec Kit. En la versión 1.4.0, `/speckit-specify` no crea ramas. Hay dos formas de cumplir la convención: crear la rama tú antes de ejecutar `/speckit-specify`, que es lo que hace este módulo, o instalar la extensión `git` de Spec Kit (`specify extension add git`), que la crea por ti (ver el recuadro al final). Lo que no vale es seguir trabajando en `main`. Spec Kit no necesita la rama para funcionar: recuerda cuál es la Spec activa en `.specify/feature.json`.
 
 Dentro de la rama, un commit por cada avance con sentido propio, que es lo que después permite reconstruir el razonamiento:
 
@@ -121,10 +121,12 @@ ENTRADA
 .specify/memory/constitution.md, los plan.md de specs/ y el código del proyecto.
 
 SALIDA ESPERADA
-CLAUDE.md (o AGENTS.md) en la raíz, de una página como máximo, con: propósito
-del sistema en dos líneas, stack vigente, organización del código, dónde se
-normaliza el catálogo, comandos comprobados para ejecutar y probar, y la
-convención de ramas y commits por Spec.
+CLAUDE.md (o AGENTS.md) en la raíz, de una página como máximo (unas 60
+líneas), con: propósito del sistema en dos líneas, stack vigente, organización
+del código, dónde se normaliza el catálogo, comandos comprobados para ejecutar
+y probar, y la convención de ramas y commits por Spec, incluido el modo de
+trabajo con las Specs: un cambio a algo ya entregado va en una Spec nueva y
+las anteriores no se editan.
 
 RESTRICCIONES
 Referencia la Constitución y la carpeta specs/; no copies su contenido. Si no
@@ -172,8 +174,9 @@ ENTRADA
 .specify/memory/constitution.md, la spec.md de SPEC001 y catalogo_productos.xlsx.
 
 SALIDA ESPERADA
-La spec.md de la nueva Spec, con historias de usuario, requisitos funcionales,
-reglas de negocio, criterios de aceptación y casos límite.
+La spec.md de la nueva Spec, en el directorio specs/003-filtros-catalogo
+(úsalo como SPECIFY_FEATURE_DIRECTORY), con historias de usuario, requisitos
+funcionales, reglas de negocio, criterios de aceptación y casos límite.
 
 REGLAS YA DECIDIDAS
 - Los filtros de categoría y precio máximo pueden combinarse.
@@ -188,6 +191,9 @@ REGLAS YA DECIDIDAS
 RESTRICCIONES
 No cambies el comportamiento de SPEC001. Fuera de alcance: ordenar resultados,
 filtrar por otros atributos, exportar y modificar el catálogo.
+Identifica historias, requisitos, reglas, casos límite y criterios con HU, RF,
+RN, CL y CA, numerados desde 1 dentro de esta Spec; cita los de otras Specs
+con su prefijo (SPEC001: CA1).
 
 CRITERIO DE ACEPTACIÓN
 Los criterios citan SKU reales del catálogo. "Periféricos con precio máximo
@@ -216,6 +222,8 @@ git commit -m "SPEC003: specify and clarify filters"
 
 ### Planificar
 
+Si ya habías generado un plan antes de Clarify, al repetir `/speckit-plan` dile explícitamente que la spec cambió y que compare y actualice. En la corrida de prueba, un agente dio por buenos los artefactos anteriores y dejó fuera tres de las cinco decisiones de Clarify.
+
 ```text
 /speckit-plan
 
@@ -243,8 +251,9 @@ convención, incluye una tarea para actualizar CLAUDE.md, registrando solo lo
 que sirva a futuras Specs.
 
 CRITERIO DE ACEPTACIÓN
-El plan enumera los componentes que no toca, y cada componente nuevo se
-justifica con un requisito de SPEC003.
+El plan enumera los componentes que no toca, comprueba que los filtros llegan
+a todos los puntos de entrada vigentes (la consola y la web de SPEC002), y
+cada componente nuevo se justifica con un requisito de SPEC003.
 ```
 
 > Este prompt está en `prompts/09.4-filtros-plan.txt`, listo para copiar. Si lo modificas, hazlo allí: ese archivo es la versión de referencia.
@@ -258,7 +267,7 @@ git commit -m "SPEC003: plan and tasks"
 
 ### Implementar e integrar
 
-Implementa con `prompts/07.1-implement.txt`. Cuando las tres consultas de la tabla den el resultado esperado, registra el código, las pruebas y los artefactos actualizados en un mismo commit:
+Implementa con `prompts/07.1-implement.txt`. Si durante la implementación aparece el caso de `NB-1001` con 920.000 y la Spec no lo resuelve, detente, precisa SPEC003 como se explica en «Modificar una Spec o crear otra» y después continúa. Cuando las tres consultas de la tabla den el resultado esperado, registra el código, las pruebas y los artefactos actualizados en un mismo commit:
 
 ```bash
 git add src/ tests/ specs/ CLAUDE.md
@@ -348,8 +357,8 @@ CONTEXTO
 Durante la implementación de SPEC003 apareció un caso que la Spec no resuelve:
 NB-1001 tiene dos precios en conflicto, 899.990 y 949.990, y con un precio
 máximo de 920.000 uno cumple el filtro y el otro no. La decisión ya está
-tomada: el producto aparece, con el aviso de conflicto e indicando cuál de sus
-precios cumple el filtro.
+tomada: el producto aparece entre los resultados y cuenta en el total, con el
+aviso de conflicto e indicando cuál de sus precios cumple el filtro.
 
 ENTRADA
 La spec.md, el plan.md y el tasks.md de SPEC003.

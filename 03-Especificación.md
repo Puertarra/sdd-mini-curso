@@ -26,7 +26,7 @@ Una mala especificación suele presentar cuatro problemas. El primero es la **am
 
 El segundo es la **sobre especificación técnica**, incluyendo prematuramente lenguajes, frameworks, modelos, bases de datos o decisiones de arquitectura. El tercero, estrechamente relacionado, es **mezclar el qué con el cómo**.
 
-El cuarto es más silencioso y es el que más nos va a ocupar en este curso: **suponer que los datos están limpios**. Es habitual describir el desorden de la fuente en la introducción y después escribir requisitos y criterios de aceptación que solo funcionan si ese desorden no existiera. Un criterio como *"el precio mostrado coincide con el registrado en la fuente"* parece verificable, pero deja de serlo en cuanto la fuente registra dos precios distintos para el mismo producto. Si la fuente es imperfecta, la especificación tiene que decir qué hacer con cada imperfección.
+El cuarto es más silencioso, y es el que más nos va a ocupar en este curso: **suponer que los datos están limpios**. Los datos que consume un producto casi nunca lo están. Si alguien los mantiene a mano, como una planilla o una base heredada, tendrán valores repetidos, formatos distintos o celdas vacías. Si llegan en tiempo real desde otro sistema, como los sensores de una red de Internet de las cosas, un sensor averiado o descalibrado puede enviar lecturas imposibles, o dejar de enviarlas. Es habitual mencionar estos problemas en la introducción de la Spec y después escribir requisitos y criterios que solo funcionan si no existieran. Un criterio como *"el precio mostrado coincide con el registrado"* parece verificable, pero deja de serlo cuando el mismo producto tiene dos precios registrados; uno como *"la alarma se activa sobre 80 °C"* no dice qué hacer si el sensor reporta 900 °C. Si los datos pueden venir con errores, la Spec tiene que decir qué hacer con cada uno.
 
 Por ejemplo:
 
@@ -198,7 +198,7 @@ Como vendedor, quiero que el chatbot entienda que `32768 MB` y `32 GB` son lo mi
 
 **CL6.** Servicios (`SRV-*`): no tienen stock; preguntar por su stock debe responder "no aplica", no "sin stock".
 
-**CL7.** El archivo no se puede leer: el chatbot lo informa y no responde con datos antiguos.
+**CL7.** La planilla está abierta en Excel o el archivo no se puede leer. Si se puede leer, aunque esté abierta, el chatbot responde con lo que contiene. Si no se puede leer, lo informa y no responde con datos antiguos.
 
 ## 8. Fuera de alcance
 
@@ -230,7 +230,8 @@ Estás revisando la especificación de ProductChat, un chatbot sobre un catálog
 Excel con datos inconsistentes.
 
 ENTRADA
-spec.md y .specify/memory/constitution.md.
+La spec.md de la Spec activa (la que indica .specify/feature.json) y
+.specify/memory/constitution.md.
 
 SALIDA ESPERADA
 Una lista de preguntas concretas, cada una con las alternativas posibles y su
@@ -239,10 +240,15 @@ decisiones a spec.md.
 
 FOCO
 Presta atención especial a los puntos donde la especificación supone un dato
-limpio que el catálogo no garantiza: qué ocurre ante dos valores en conflicto
-para el mismo SKU, qué unidad se asume cuando un atributo no la declara, si una
-consulta por disponibilidad se refiere al catálogo o al stock, y qué se hace con
-los atributos mencionados solo como condición futura en texto libre.
+limpio que el catálogo no garantiza, por ejemplo: qué ocurre ante dos valores
+en conflicto para el mismo SKU, qué unidad se asume cuando un atributo no la
+declara, si una consulta por disponibilidad se refiere al catálogo o al stock,
+y qué se hace con los atributos mencionados solo como condición futura en texto
+libre.
+
+RESTRICCIONES
+Revisa y modifica solo esa spec.md. Las Specs anteriores no se tocan: si una
+decisión las afecta, regístrala como pregunta para mí.
 
 CRITERIO DE ACEPTACIÓN
 Al terminar, spec.md no contiene ninguna decisión pendiente que pueda cambiar el

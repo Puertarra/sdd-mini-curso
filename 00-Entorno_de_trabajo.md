@@ -35,6 +35,8 @@ La **capa de agente** es el motor que ejecuta ese método. El agente lee los art
 
 La separación es importante porque **método y agente son intercambiables**. Podemos utilizar GitHub Spec Kit como método y trabajar con Claude Code, Codex u otro agente sin cambiar la lógica fundamental del proceso.
 
+Intercambiables no significa equivalentes. Claude Code y Codex usan modelos, programas e instrucciones de sistema distintos, y con el mismo prompt producen Specs, planes y código distintos. En la corrida de prueba de este curso, uno escribió el doble de texto y el otro tardó entre dos y cinco veces más, y ninguno fue más fiable en todo. Más volumen no significa más calidad: lo que decide es la validación del módulo 07. Anota qué modelo usa tu agente (`/model` en Claude Code; la barra inferior en Codex), porque también cambia los resultados.
+
 En este curso utilizaremos:
 
 ```text
@@ -42,7 +44,7 @@ Capa de método  → GitHub Spec Kit v1.4.0
 Capa de agente  → Claude Code o Codex
 ```
 
-> **Sobre la versión.** Spec Kit evoluciona rápido, y la forma de sus operaciones puede cambiar de una versión a otra. Todo el material de este curso está comprobado contra la **versión 1.4.0**. Si instalas otra, revisa la sección "Comprobar la integración" antes de seguir.
+> **Sobre la versión.** Spec Kit evoluciona rápido, y la forma de sus operaciones puede cambiar de una versión a otra. Todo el material de este curso está comprobado contra la **versión 1.4.0**, con Claude Code y con Codex, en una corrida completa de los trece módulos (noviembre y diciembre de 2026). Si instalas otra, revisa la sección "Comprobar la integración" antes de seguir.
 
 ## 1. Preparar la capa de agente
 
@@ -115,6 +117,8 @@ Spec Kit no sustituye al agente. Su función es proporcionar la estructura, los 
 
 ## 4. Crear un proyecto
 
+> **Dónde crear el proyecto.** Fuera de carpetas sincronizadas como iCloud, OneDrive o Dropbox: duplican archivos del entorno virtual de Python (por ejemplo `archivo 2.pth`) y la instalación deja de funcionar sin un error claro. Y fuera de otro repositorio Git: en el módulo 09 el proyecto tendrá su propio repositorio, y un agente que encuentra un repositorio padre puede detenerse o trabajar sobre él.
+
 Creamos primero un directorio de trabajo:
 
 ```bash
@@ -165,6 +169,8 @@ Ya podemos arrancar el agente dentro del proyecto:
 ```bash
 claude
 ```
+
+o `codex`, si usas Codex.
 
 A partir de este momento tenemos las dos capas trabajando conjuntamente:
 
@@ -253,6 +259,8 @@ El agente ejecuta ese proceso.
 ```
 
 Spec Kit 1.4.0 instala además `/speckit-checklist`, que usaremos en el módulo 08, y `/speckit-converge`, que evalúa el código existente y añade el trabajo pendiente como tareas, y que aparece en el módulo 10. Hasta la versión 1.2, el core incluía también `/speckit-taskstoissues`. Desde la 1.3.0 está en la extensión opcional `github`, que queda fuera del curso.
+
+Con Claude Code puede aparecer `Error: Exit code 1` justo después de un `ls .specify/extensions.yml`. No es una falla: solo indica que el proyecto no tiene extensiones instaladas, y la operación continúa.
 
 > **Si instalaste otra versión.** Los nombres y la forma de invocar las operaciones pueden cambiar entre versiones de Spec Kit. Puedes ver los nombres exactos de tu instalación listando el directorio correspondiente, `ls .claude/skills/` o `ls .agents/skills/`, y sustituirlos en los prompts del curso.
 

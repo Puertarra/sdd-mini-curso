@@ -24,5 +24,6 @@ convención, incluye una tarea para actualizar CLAUDE.md, registrando solo lo
 que sirva a futuras Specs.
 
 CRITERIO DE ACEPTACIÓN
-El plan enumera los componentes que no toca, y cada componente nuevo se
-justifica con un requisito de SPEC003.
+El plan enumera los componentes que no toca, comprueba que los filtros llegan
+a todos los puntos de entrada vigentes (la consola y la web de SPEC002), y
+cada componente nuevo se justifica con un requisito de SPEC003.

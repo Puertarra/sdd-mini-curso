@@ -15,8 +15,9 @@ ENTRADA
 .specify/memory/constitution.md, la spec.md de SPEC001 y catalogo_productos.xlsx.
 
 SALIDA ESPERADA
-La spec.md de la nueva Spec, con historias de usuario, requisitos funcionales,
-reglas de negocio, criterios de aceptación y casos límite.
+La spec.md de la nueva Spec, en el directorio specs/003-filtros-catalogo
+(úsalo como SPECIFY_FEATURE_DIRECTORY), con historias de usuario, requisitos
+funcionales, reglas de negocio, criterios de aceptación y casos límite.
 
 REGLAS YA DECIDIDAS
 - Los filtros de categoría y precio máximo pueden combinarse.
@@ -31,6 +32,9 @@ REGLAS YA DECIDIDAS
 RESTRICCIONES
 No cambies el comportamiento de SPEC001. Fuera de alcance: ordenar resultados,
 filtrar por otros atributos, exportar y modificar el catálogo.
+Identifica historias, requisitos, reglas, casos límite y criterios con HU, RF,
+RN, CL y CA, numerados desde 1 dentro de esta Spec; cita los de otras Specs
+con su prefijo (SPEC001: CA1).
 
 CRITERIO DE ACEPTACIÓN
 Los criterios citan SKU reales del catálogo. "Periféricos con precio máximo

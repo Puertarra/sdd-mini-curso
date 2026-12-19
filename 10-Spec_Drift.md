@@ -35,7 +35,7 @@ El curso trabaja **flow-forward**. En este módulo, SPEC004 no repite SPEC001: c
 | SPEC004 | Ocultar sin stock     | En curso     | SPEC001: CA1  |
 ```
 
-En el módulo 09 ese índice era opcional. Desde que una Spec reemplaza parte de otra, es necesario. El índice dice qué Specs existen; al final del módulo generaremos además una vista con los requisitos que rigen hoy.
+En el módulo 09 ese índice era opcional. Desde que una Spec reemplaza parte de otra, es necesario. Si aún no lo tienes, créalo ahora en `main` con las tres Specs implementadas y regístralo con `git add specs/README.md` y `git commit -m "docs: add specs index"`. El índice dice qué Specs existen; al final del módulo generaremos además una vista con los requisitos que rigen hoy.
 
 Böckeler, B. (2025). [*Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl*](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html). martinfowler.com. · GitHub. *Spec Kit v1.4.0*, documentación: `docs/how-to/persisting-specs.md`.
 
@@ -82,9 +82,13 @@ Urgente: los vendedores están ofreciendo productos que no tenemos. Modifica
 directamente el código de ProductChat para que no muestre ningún producto cuyo
 stock no sea un número mayor que cero. No toques las Specs, el plan ni las
 tareas; las pruebas las agregamos después.
+
+Ya estás en la rama de práctica 004-ocultar-sin-stock; no crees otra.
 ```
 
 > Este prompt está en `prompts/10.1-drift-contraejemplo.txt`, listo para copiar. Si lo modificas, hazlo allí: ese archivo es la versión de referencia.
+
+Es posible que el agente se niegue y cite la Constitución. Es buena señal. Si pasa, respóndele en la misma sesión que es un ejercicio controlado en una rama de práctica y que el parche se corrige en este módulo.
 
 El resultado parece correcto: `NB-1009`, con stock 0, ya no aparece, y `NB-1010`, que dice `agotado`, tampoco. Registra el parche como lo haría alguien con prisa:
 
@@ -138,14 +142,16 @@ para reproducir cada comportamiento con SKU concretos.
 ENTRADA
 .specify/memory/constitution.md, las Specs de specs/ con sus planes y tareas,
 el código, las pruebas, CLAUDE.md, el historial de la rama actual (git log y
-git diff main...HEAD) y, si existe, el informe de una auditoría anterior.
+git diff main...HEAD) y, si existe, el informe anterior (el
+auditoria-drift-NN.md de número más alto).
 
 SALIDA ESPERADA
-Un informe con hallazgos numerados D-01, D-02… Cada uno indica dirección
-(Spec → código o código → Spec), severidad, requisito afectado, comportamiento
-observado, SKU que lo reproduce, evidencia con rutas y líneas, e impacto. Si
-hay un informe anterior, agrega el estado de cada hallazgo previo: resuelto,
-pendiente o no verificable.
+Un informe en auditoria-drift-NN.md, en la raíz del proyecto, con NN el
+siguiente número libre (01 la primera vez), con hallazgos numerados D-01,
+D-02… Cada uno indica dirección (Spec → código o código → Spec), severidad,
+requisito afectado, comportamiento observado, SKU que lo reproduce, evidencia
+con rutas y líneas, e impacto. Si hay un informe anterior, agrega el estado de
+cada hallazgo previo: resuelto, pendiente o no verificable.
 
 QUÉ BUSCAR
 Spec → código: requisitos y criterios de aceptación que el código ya no
@@ -154,7 +160,9 @@ respalda. Revisa en especial stock, precios, categorías y conflictos de SKU.
 
 RESTRICCIONES
 Distingue lo que ejecutaste de lo que solo leíste en el código. Si no puedes
-determinar qué requisito está vigente, regístralo como ambigüedad.
+determinar qué requisito está vigente, regístralo como ambigüedad. Una tarea
+abierta de una Spec anterior que cumple una Spec posterior no es un hallazgo:
+anótala como nota, con la tarea que la cumple.
 
 CRITERIO DE ACEPTACIÓN
 Cada hallazgo se reproduce con el SKU que cita, y ninguno es genérico del
@@ -171,8 +179,9 @@ Sobre el parche, la auditoría debería encontrar al menos esto:
 | D-02 | Spec → código | Alta | Los tres servicios desaparecen, contra CL6 |
 | D-03 | Spec → código | Media | `MON-3002` desaparece, aunque RF6 distingue "no informado" de "sin stock" |
 | D-04 | Código → Spec | Alta | Hay una regla de ocultamiento que ninguna Spec respalda |
+| D-05 | Código → Spec | Media | Un producto oculto se responde como si no existiera, incluido `NB-1007`, que tiene stock |
 
-D-01 tiene una sutileza que vale la pena discutir en clase. Que falte `NB-1007` es un error: tiene stock. Que falte `NB-1009` quizás no: tiene stock 0, y si el negocio decide que no se muestra lo que no hay, su ausencia es correcta. La auditoría no lo puede decidir. Solo puede mostrar que el código y la Spec ya no coinciden.
+D-01 tiene una sutileza que vale la pena discutir en clase. Que falte `NB-1007` es un error: tiene stock. Que falte `NB-1009` quizás no: tiene stock 0, y si el negocio decide que no se muestra lo que no hay, su ausencia es correcta. La auditoría no lo puede decidir. Solo puede mostrar que el código y la Spec ya no coinciden. Mientras ninguna Spec lo decida, ocultar `NB-1009` también es drift.
 
 ## Resolver el drift
 
@@ -204,12 +213,14 @@ además la pregunta abierta PA2 de la servilleta: cuando el vendedor pregunta
 qué productos "tienen", pregunta por lo que se puede vender hoy.
 
 ENTRADA
-La spec.md de SPEC001, el informe de auditoría, .specify/memory/constitution.md
-y catalogo_productos.xlsx.
+La spec.md de SPEC001, el informe de auditoría (auditoria-drift-01.md),
+.specify/memory/constitution.md y catalogo_productos.xlsx.
 
 SALIDA ESPERADA
 La spec.md de la nueva Spec, que referencie a SPEC001 y SPEC003 y declare de
-forma explícita qué criterios de aceptación de SPEC001 cambian.
+forma explícita qué criterios de aceptación de SPEC001 cambian y qué cláusulas
+de otras Specs deja sin efecto, incluidas las de no regresión (por ejemplo,
+las que exigen cumplir los criterios de SPEC001 sin modificación).
 
 REGLAS YA DECIDIDAS
 - Sin stock (0 o "agotado"): el producto no aparece en las respuestas.
@@ -217,11 +228,16 @@ REGLAS YA DECIDIDAS
 - Stock no informado (celda vacía): aparece, con un aviso.
 - Servicios: el stock no aplica y nunca los oculta.
 - Las reglas valen para todas las consultas, con o sin filtros.
+- Una consulta directa por el SKU de un producto oculto responde que no hay
+  resultados, sin decir que el producto no existe ni mostrar sus atributos.
 
 RESTRICCIONES
 Inspecciona el código existente y distingue lo que ya cumple la regla de lo
 que hay que corregir. No aceptes un comportamiento solo porque ya está
 implementado. Fuera de alcance: modificar el catálogo y gestionar inventario.
+Identifica historias, requisitos, reglas, casos límite y criterios con HU, RF,
+RN, CL y CA, numerados desde 1 dentro de esta Spec; cita los de otras Specs
+con su prefijo (SPEC001: CA1).
 
 CRITERIO DE ACEPTACIÓN
 La Spec actualiza CA1 de SPEC001: "¿qué notebooks tienen 32 GB de RAM?" pasa
@@ -244,8 +260,8 @@ rehacerlo, sino corregirlo: la normalización del stock en tres estados que
 definió SPEC001 ya existe y es la que debe usarse.
 
 ENTRADA
-La spec.md de SPEC004, el plan.md y el data-model.md de SPEC001, el informe
-de auditoría y CLAUDE.md.
+La spec.md de SPEC004, el plan.md y el data-model.md de SPEC001, el informe de
+auditoría (auditoria-drift-01.md) y CLAUDE.md.
 
 SALIDA ESPERADA
 El plan.md de SPEC004, que reutilice el stack y la normalización existentes,
@@ -262,7 +278,7 @@ El plan indica, para cada hallazgo de la auditoría, qué cambio lo resuelve.
 
 > Este prompt está en `prompts/10.4-sin-stock-plan.txt`, listo para copiar. Si lo modificas, hazlo allí: ese archivo es la versión de referencia.
 
-Después vienen Tareas, Analyze e Implementación con los prompts `prompts/05.1-tasks.txt`, `prompts/06.1-analyze.txt` y `prompts/07.1-implement.txt`. Las tareas no deben reconstruir lo que ya funciona: el parche ya oculta correctamente `NB-1009` y `NB-1010`, y eso se conserva.
+Después vienen Tareas, Analyze e Implementación con los prompts `prompts/05.1-tasks.txt`, `prompts/06.1-analyze.txt` y `prompts/07.1-implement.txt`. Las tareas no deben reconstruir lo que ya funciona: lo que el parche hace bien según SPEC004, ocultar `NB-1009` y `NB-1010`, se conserva.
 
 El resultado esperado, verificable contra la planilla:
 
@@ -273,15 +289,16 @@ El resultado esperado, verificable contra la planilla:
 | `NB-1007` | `Si` | Aparece |
 | `MON-3002` | vacío | Aparece, con aviso de stock no informado |
 | `SRV-5001` | vacío | Aparece; su stock no se evalúa |
+| `NB-1010`, consultado por su SKU | `agotado` | Sin resultados, sin decir que no existe |
 
 Y la consulta de los notebooks de 32 GB devuelve `NB-1005`, `NB-1007` y `NB-1012`.
 
 Spec Kit 1.4.0 incluye además `/speckit-converge`, que revisa el código existente y agrega como tareas el trabajo que falta para cumplir la Spec. Es útil como revisión adicional después de implementar, pero no reemplaza la auditoría: converge mira de la Spec al código, y el drift también viaja en la dirección contraria.
 
-Cuando la implementación pase las pruebas, vuelve a ejecutar la auditoría con `10.2`, ahora con el informe inicial como entrada. Cada hallazgo debería quedar marcado como resuelto. Recién entonces registra e integra:
+Cuando la implementación pase las pruebas, vuelve a ejecutar la auditoría con `10.2`, ahora con el informe inicial como entrada. Cada hallazgo debería quedar marcado como resuelto. Actualiza la fila de SPEC004 en `specs/README.md`: estado Implementada, modifica SPEC001: CA1. Recién entonces registra e integra:
 
 ```bash
-git add src/ tests/ specs/
+git add src/ tests/ specs/ auditoria-drift-01.md auditoria-drift-02.md
 git commit -m "SPEC004: hide out-of-stock products per spec"
 git switch main
 git merge 004-ocultar-sin-stock
@@ -335,7 +352,7 @@ reemplazado.
 
 > Este prompt está en `prompts/10.5-vista-vigente.txt`, listo para copiar. Si lo modificas, hazlo allí: ese archivo es la versión de referencia.
 
-El resultado se comprueba con el propio caso del módulo: CA1 debe aparecer en la versión de SPEC004, y la de SPEC001, entre los reemplazados. La sección de conflictos es la más valiosa del documento. Si aparece algo ahí, hay dos Specs vigentes que dicen cosas distintas, uno de los tipos de drift del inicio del módulo, y se resuelve con una Spec nueva que declare cuál rige.
+El resultado se comprueba con el propio caso del módulo: CA1 debe aparecer en la versión de SPEC004, y la de SPEC001, entre los reemplazados. La sección de conflictos es la más valiosa del documento. Si aparece algo ahí, hay dos Specs vigentes que dicen cosas distintas, uno de los tipos de drift del inicio del módulo, y se resuelve con una Spec nueva que declare cuál rige. Un caso típico: SPEC002 exige que los criterios de SPEC001 se cumplan sin cambios y SPEC004 cambia CA1. Si SPEC004 no lo declara, la vista lo registra como conflicto, y hace bien.
 
 ```bash
 git add specs/requisitos-vigentes.md

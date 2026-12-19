@@ -18,9 +18,10 @@ dice la Spec dueña de la regla, SKU que lo reproduce y propuesta de
 resolución.
 
 QUÉ BUSCAR
-Reglas redefinidas en una Spec consumidora. Casos que una Spec trata y la
-otra no. En especial: precios en conflicto, stock vacío, servicios y
-productos duplicados bajo dos SKU.
+Reglas redefinidas en una Spec consumidora. Casos que una Spec trata y la otra
+no. En especial: precios en conflicto, stock vacío, servicios y productos
+duplicados bajo dos SKU. Conceptos que las dos usan y ninguna Spec define,
+como qué cuenta como resultado mostrado.
 
 RESTRICCIONES
 No cambies de rama ni edites archivos. Distingue un conflicto confirmado de

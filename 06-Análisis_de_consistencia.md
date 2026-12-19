@@ -194,6 +194,8 @@ La corrección debe realizarse en el nivel donde se encuentra realmente el probl
 
 Después de realizar cambios importantes puede ejecutarse nuevamente `/speckit-analyze` para comprobar que los artefactos han quedado alineados.
 
+Dos advertencias de la práctica. Primero, una corrección también puede introducir hallazgos nuevos: en la corrida de prueba de este curso, cada pasada de Analyze sobre una Spec encontró un HIGH nuevo creado por la corrección anterior. Si eso se repite y el hallazgo está en las tareas o en las pruebas, y no en los requisitos, corrígelo y pasa a implementar: repetir Analyze sin fin no agrega seguridad. Segundo, los hallazgos MEDIUM que no se corrigen no desaparecen. Si señalan una prueba que el plan manda actualizar y que ninguna tarea recoge, van a reaparecer durante la implementación.
+
 ## Analyze como puerta previa a la implementación
 
 Analyze funciona como la última revisión global antes de comenzar a generar código. Hasta este momento hemos trabajado principalmente sobre documentos y decisiones, por lo que corregir una inconsistencia todavía resulta relativamente sencillo.
