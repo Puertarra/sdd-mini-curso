@@ -3,12 +3,21 @@
 **Andrés Leiva-Araos, Ph.D.** · 
 <br>Facultad de Ingeniería, Universidad del Desarrollo
 
-English version: [`English_version/README.md`](English_version/README.md)
+English version: [`English_version/README.md`](English_version/README.md). Todavía no incluye los cambios de la versión 3.0 descritos abajo.
 
 Material para un mini curso de **Spec Driven Development (SDD)** dirigido a estudiantes de pregrado de Ingeniería. El curso usa **GitHub Spec Kit** como capa de método y **Claude Code** o **Codex** como capa de agente, y tiene dos partes:
 
 - **Introducción a SDD (módulos 00 a 08):** el ciclo completo de SDD, desde las reglas del proyecto hasta el código.
 - **SDD — Tópicos avanzados (módulos 09 a 12):** lo que pasa cuando el producto ya existe y empieza a cambiar.
+
+## Versiones
+
+| Versión | Spec Kit | Qué cambia |
+|---|---|---|
+| **3.0** (actual) | 1.4.0 | Todo el material comprobado con Claude Code y con Codex en una corrida completa de los trece módulos (noviembre y diciembre de 2026), y corregido con lo que esa corrida encontró. Cada módulo separa el método, con plantillas genéricas de prompt, del caso de ejemplo. Nuevo anexo C con la comparación entre los dos agentes |
+| 2.2 | 1.0.8 | Última versión para Spec Kit 1.0.8. Disponible en el tag [`v2.2`](https://github.com/Puertarra/sdd-mini-curso/tree/v2.2) |
+
+Si tu instalación de Spec Kit es la 1.0.8, usa la versión 2.2: varios comandos y comportamientos cambiaron entre ambas.
 
 ## El caso de ejemplo
 
