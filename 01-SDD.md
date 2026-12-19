@@ -56,33 +56,37 @@ La diferencia principal es que en SDD **la IA no debería tener que adivinar req
 
 ---
 
-# El caso del curso
+# El caso de ejemplo
 
-Todo el curso trabaja sobre **un único caso**, que iremos desarrollando etapa por
-etapa hasta llegar al código.
+Todo el curso trabaja sobre **un único caso de ejemplo**, que se desarrolla etapa por etapa hasta llegar al código.
 
-**ProductChat** es un chatbot interno para **Distribuidora Andes**, una empresa
-que vende equipamiento informático. Su catálogo de productos y servicios vive en
-una planilla Excel mantenida a mano por el área de ventas: `catalogo_productos.xlsx`.
+**Cómo leer cada módulo.** Todo el material tiene dos partes: el método y un caso de ejemplo, ProductChat, que se desarrolla de módulo en módulo. Cada módulo explica primero un paso del método, con una plantilla de prompt que sirve para cualquier proyecto. Después, un bloque destacado, titulado **En nuestro caso de ejemplo**, aplica ese paso a ProductChat, con el prompt completo y la forma de comprobar el resultado. Esos bloques no son parte del método: si solo quieres el método, puedes saltártelos; si haces el curso, léelos y ejecútalos. El primero es este:
 
-Esa planilla es el problema. Tiene SKU duplicados con precios que no coinciden,
-la misma categoría escrita de trece formas distintas, atributos sin unidad
-estable (`32 GB`, `32768 MB`, `32`), precios que a veces son números y a veces
-texto, y una columna de observaciones donde a veces vive el dato que importa.
-Nadie la va a limpiar antes de construir el chatbot.
-
-Ese desorden no es un detalle de contexto que podamos olvidar después: es lo que
-hace interesante el caso. Una especificación que asuma un catálogo limpio
-producirá un chatbot que responde con seguridad datos equivocados.
-
-El punto de partida está en dos archivos de esta carpeta:
-
-```text
-catalogo_productos.xlsx          ← los datos, tal como están
-spec_servilleta_productchat.md   ← la spec escrita a mano, antes de usar Spec Kit
-```
-
-Conviene leer ambos antes de continuar.
+> [!NOTE]
+> **En nuestro caso de ejemplo**
+>
+> **ProductChat** es un chatbot interno para **Distribuidora Andes**, una empresa
+> que vende equipamiento informático. Su catálogo de productos y servicios vive en
+> una planilla Excel mantenida a mano por el área de ventas: `catalogo_productos.xlsx`.
+>
+> Esa planilla es el problema. Tiene SKU duplicados con precios que no coinciden,
+> la misma categoría escrita de trece formas distintas, atributos sin unidad
+> estable (`32 GB`, `32768 MB`, `32`), precios que a veces son números y a veces
+> texto, y una columna de observaciones donde a veces vive el dato que importa.
+> Nadie la va a limpiar antes de construir el chatbot.
+>
+> Ese desorden no es un detalle de contexto que podamos olvidar después: es lo que
+> hace interesante el caso. Una especificación que asuma un catálogo limpio
+> producirá un chatbot que responde con seguridad datos equivocados.
+>
+> El punto de partida está en dos archivos de esta carpeta:
+>
+> ```text
+> catalogo_productos.xlsx          ← los datos, tal como están
+> spec_servilleta_productchat.md   ← la spec escrita a mano, antes de usar Spec Kit
+> ```
+>
+> Conviene leer ambos antes de continuar.
 
 # Las cuatro etapas de SDD
 
@@ -182,11 +186,10 @@ La etapa de **Tareas** convierte el plan técnico en unidades pequeñas de traba
 
 Por ejemplo:
 
-- Leer el catálogo desde la planilla y localizar la fila de cabecera.
-- Normalizar las categorías equivalentes.
-- Normalizar los atributos de memoria a una unidad única.
-- Implementar la búsqueda de productos por características.
-- Detectar los SKU duplicados con valores en conflicto.
+- Leer los datos de entrada y validar su formato.
+- Unificar los valores que llegan escritos de varias formas.
+- Implementar la consulta principal del producto.
+- Detectar los registros duplicados o en conflicto.
 - Crear las pruebas correspondientes.
 
 Las tareas deben ser **concretas, pequeñas y verificables**, de manera que sea posible determinar claramente cuándo cada una está terminada.
@@ -267,7 +270,7 @@ Por eso, todos los prompts de este curso declaran cinco cosas:
 | **Salida esperada** | Qué produce, con qué estructura y en qué archivo |
 | **Criterio de aceptación** | Cómo sabemos, sin leer código, que la salida sirve |
 
-Los prompts están en la carpeta `prompts/`, listos para copiar. Su número indica el módulo donde se usan y su orden dentro de él: `03.2-clarify.txt` es el segundo prompt del módulo 03. Los módulos los reproducen, pero la versión de referencia es siempre el archivo.
+Los prompts del caso de ejemplo están en la carpeta `prompts/`, listos para copiar; cada módulo muestra además una plantilla genérica para escribir los de tu proyecto. Su número indica el módulo donde se usan y su orden dentro de él: `03.2-clarify.txt` es el segundo prompt del módulo 03. Los módulos los reproducen, pero la versión de referencia es siempre el archivo.
 
 ## El encadenamiento
 

@@ -35,7 +35,7 @@ La **capa de agente** es el motor que ejecuta ese método. El agente lee los art
 
 La separación es importante porque **método y agente son intercambiables**. Podemos utilizar GitHub Spec Kit como método y trabajar con Claude Code, Codex u otro agente sin cambiar la lógica fundamental del proceso.
 
-Intercambiables no significa equivalentes. Claude Code y Codex usan modelos, programas e instrucciones de sistema distintos, y con el mismo prompt producen Specs, planes y código distintos. En la corrida de prueba de este curso, uno escribió el doble de texto y el otro tardó entre dos y cinco veces más, y ninguno fue más fiable en todo. Más volumen no significa más calidad: lo que decide es la validación del módulo 07. Anota qué modelo usa tu agente (`/model` en Claude Code; la barra inferior en Codex), porque también cambia los resultados.
+Intercambiables no significa equivalentes. Claude Code y Codex usan modelos, programas e instrucciones de sistema distintos, y con el mismo prompt producen Specs, planes y código distintos. Uno puede escribir el doble de texto que el otro, cuál tarda más cambia de una tarea a otra, y ninguno es más fiable en todo (el anexo [`C-Claude_Code_y_Codex.md`](C-Claude_Code_y_Codex.md) muestra la comparación de la corrida de prueba). Más volumen no significa más calidad: lo que decide es la validación del módulo 07. Anota qué modelo usa tu agente (`/model` en Claude Code; la barra inferior en Codex), porque también cambia los resultados.
 
 En este curso utilizaremos:
 

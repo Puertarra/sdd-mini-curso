@@ -4,7 +4,7 @@ ROL
 Actúa como revisor especializado en [UX / seguridad / accesibilidad / otro].
 
 CONTEXTO
-[Qué parte de ProductChat se está revisando y por qué.]
+[Qué parte del producto se está revisando y por qué.]
 
 ENTRADA
 spec.md, en particular los requisitos incorporados en esta iteración.

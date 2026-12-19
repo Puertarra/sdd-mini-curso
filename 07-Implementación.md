@@ -26,7 +26,7 @@ En esta etapa, la implementación puede delegarse en gran medida al **agente de 
 
 ## Implementación con GitHub Spec Kit
 
-En **GitHub Spec Kit**, iniciamos este paso con:
+En **GitHub Spec Kit**, iniciamos este paso con `/speckit-implement`. Plantilla del prompt (completa lo que está entre corchetes):
 
 ```text
 /speckit-implement
@@ -35,11 +35,11 @@ ROL
 Actúa como desarrollador. Implementa lo que está especificado, ni más ni menos.
 
 CONTEXTO
-ProductChat, con los artefactos ya revisados por Analyze y corregidos.
+[Tu producto], con los artefactos ya revisados por Analyze y corregidos.
 
 ENTRADA
 tasks.md como guía principal, más spec.md, plan.md, data-model.md y
-.specify/memory/constitution.md. El archivo de datos es catalogo_productos.xlsx.
+.specify/memory/constitution.md. [Los datos de origen, si existen.]
 
 SALIDA ESPERADA
 El código de la aplicación, con las tareas de tasks.md marcadas a medida que se
@@ -47,19 +47,52 @@ completan. Para cada tarea: implementar, ejecutar su verificación y corregir
 hasta que pase.
 
 RESTRICCIONES
-No modifiques catalogo_productos.xlsx bajo ninguna circunstancia. No implementes
+[No modifiques los datos de origen bajo ninguna circunstancia.] No implementes
 nada que no tenga una tarea en tasks.md; si detectas que falta algo, detente y
 dímelo en lugar de añadirlo. Si una tarea resulta ambigua, pregunta antes de
 decidir.
 
 CRITERIO DE ACEPTACIÓN
 La aplicación arranca. Cada criterio de aceptación de spec.md puede comprobarse
-manualmente. El archivo catalogo_productos.xlsx tiene la misma fecha de
-modificación que antes de empezar.
+manualmente. [Los datos de origen siguen intactos.]
 ```
 
-> Este prompt está en `prompts/07.1-implement.txt`, listo para copiar. Si lo modificas, hazlo allí: ese archivo es la versión de referencia.
-
+> [!NOTE]
+> **En nuestro caso de ejemplo**
+>
+> El prompt completo:
+>
+> ```text
+> /speckit-implement
+>
+> ROL
+> Actúa como desarrollador. Implementa lo que está especificado, ni más ni menos.
+>
+> CONTEXTO
+> ProductChat, con los artefactos ya revisados por Analyze y corregidos.
+>
+> ENTRADA
+> tasks.md como guía principal, más spec.md, plan.md, data-model.md y
+> .specify/memory/constitution.md. El archivo de datos es catalogo_productos.xlsx.
+>
+> SALIDA ESPERADA
+> El código de la aplicación, con las tareas de tasks.md marcadas a medida que se
+> completan. Para cada tarea: implementar, ejecutar su verificación y corregir
+> hasta que pase.
+>
+> RESTRICCIONES
+> No modifiques catalogo_productos.xlsx bajo ninguna circunstancia. No implementes
+> nada que no tenga una tarea en tasks.md; si detectas que falta algo, detente y
+> dímelo en lugar de añadirlo. Si una tarea resulta ambigua, pregunta antes de
+> decidir.
+>
+> CRITERIO DE ACEPTACIÓN
+> La aplicación arranca. Cada criterio de aceptación de spec.md puede comprobarse
+> manualmente. El archivo catalogo_productos.xlsx tiene la misma fecha de
+> modificación que antes de empezar.
+> ```
+>
+> > Este prompt está en `prompts/07.1-implement.txt`, listo para copiar. Si lo modificas, hazlo allí: ese archivo es la versión de referencia.
 
 El agente utiliza los artefactos generados previamente, especialmente:
 
@@ -79,29 +112,34 @@ El elemento central es `tasks.md`. El agente recorre las tareas definidas, respe
 
 ## Ejecución de las tareas
 
-Para ProductChat, podríamos tener tareas provenientes del refinamiento de nuestras historias de usuario:
+Las tareas que se implementan son las de `tasks.md` ya corregidas por Analyze: se implementa la versión corregida, no la primera que salió.
 
-```text
-[HU1.1] Buscar productos por nombre.
-[HU1.2] Buscar productos por categoría.
-[HU1.3] Buscar productos por características.
-[HU1.4] Obtener múltiples resultados.
-
-[HU2.1] Consultar los atributos disponibles de un producto.
-[HU2.3] Informar cuando un atributo solicitado no está disponible.
-
-[HU3.1] Detectar consultas sobre productos inexistentes.
-[HU3.2] Informar al usuario cuando no se encuentran productos.
-[HU3.3] Evitar respuestas con información que no existe en la fuente.
-
-[HU4.1] Aplicar las equivalencias de categoría definidas en RN2.
-[HU4.2] Convertir las unidades de memoria según RN3.
-[HU4.3] Descartar los atributos condicionales según RN4.
-[HU4.4] Informar los SKU duplicados con valores en conflicto según RN5.
-[HU4.5] Indicar el SKU de origen en cada respuesta.
-```
-
-Esta lista ya no es la que generó `/speckit-tasks`: incorpora las correcciones que Analyze recomendó en el módulo anterior. `HU2.2` desapareció, consolidada con `HU2.1`, y las validaciones que faltaban para `HU3.2` y `HU4.4` se añadieron a la fase correspondiente. Ese es el efecto de la puerta de calidad: se implementa la versión corregida, no la primera que salió.
+> [!NOTE]
+> **En nuestro caso de ejemplo**
+>
+> Tenemos tareas provenientes del refinamiento de nuestras historias de usuario:
+>
+> ```text
+> [HU1.1] Buscar productos por nombre.
+> [HU1.2] Buscar productos por categoría.
+> [HU1.3] Buscar productos por características.
+> [HU1.4] Obtener múltiples resultados.
+>
+> [HU2.1] Consultar los atributos disponibles de un producto.
+> [HU2.3] Informar cuando un atributo solicitado no está disponible.
+>
+> [HU3.1] Detectar consultas sobre productos inexistentes.
+> [HU3.2] Informar al usuario cuando no se encuentran productos.
+> [HU3.3] Evitar respuestas con información que no existe en la fuente.
+>
+> [HU4.1] Aplicar las equivalencias de categoría definidas en RN2.
+> [HU4.2] Convertir las unidades de memoria según RN3.
+> [HU4.3] Descartar los atributos condicionales según RN4.
+> [HU4.4] Informar los SKU duplicados con valores en conflicto según RN5.
+> [HU4.5] Indicar el SKU de origen en cada respuesta.
+> ```
+>
+> Esta lista ya no es la que generó `/speckit-tasks`: incorpora las correcciones que Analyze recomendó en el módulo anterior. `HU2.2` desapareció, consolidada con `HU2.1`, y las validaciones que faltaban para `HU3.2` y `HU4.4` se añadieron a la fase correspondiente. Ese es el efecto de la puerta de calidad: se implementa la versión corregida, no la primera que salió.
 
 Durante la implementación, el agente va completando estas unidades de trabajo y marcándolas en `tasks.md`.
 
@@ -149,9 +187,12 @@ Por ejemplo, para:
 [HU1.2] Implementar búsqueda de productos por categoría.
 ```
 
-el agente puede identificar los componentes afectados, implementar la funcionalidad, ejecutar las pruebas correspondientes y comprobar que el comportamiento satisface los requisitos definidos. En ProductChat esa verificación es concreta y tiene una respuesta correcta conocida: la búsqueda por categoría debe devolver también los equipos cargados como `Portatiles` y `Portátiles`, no solo los cargados como `Notebooks`.
+el agente puede identificar los componentes afectados, implementar la funcionalidad, ejecutar las pruebas correspondientes y comprobar que el comportamiento satisface los requisitos definidos. Si la verificación falla, vuelve sobre la implementación hasta resolver el problema.
 
-Si la verificación falla, vuelve sobre la implementación hasta resolver el problema.
+> [!NOTE]
+> **En nuestro caso de ejemplo**
+>
+> Esa verificación es concreta y tiene una respuesta correcta conocida: la búsqueda por categoría debe devolver también los equipos cargados como `Portatiles` y `Portátiles`, no solo los cargados como `Notebooks`.
 
 Por eso la calidad de las etapas anteriores resulta fundamental. Cuanto más claros sean la Especificación, el Plan y las Tasks, menos decisiones tendrá que improvisar el agente durante estos ciclos.
 
@@ -187,37 +228,42 @@ Esto permite que `tasks.md` no sea simplemente una lista de trabajo, sino tambi�
 
 Que todas las tareas aparezcan como completadas no significa que el desarrollo haya terminado. Una vez finalizada la implementación automática debemos **ejecutar la aplicación y validarla**.
 
-En ProductChat deberíamos comprobar manualmente, entre otras cosas:
+Conviene preparar una lista de preguntas con respuesta conocida, al menos una por criterio de aceptación, y comprobar cada una contra los datos reales. Esa es la diferencia entre una validación manual y una impresión general de que la aplicación funciona.
 
-```text
-¿Puedo consultar un producto por nombre?
-
-Al preguntar por notebooks, ¿aparecen también los cargados como Portatiles?
-
-Al preguntar por notebooks con 32 GB, ¿salen los cuatro correctos?
-
-¿Queda fuera el NB-1003, que solo es ampliable a 32 GB?
-
-Al preguntar el precio del ThinkBook 14, ¿me advierte del conflicto en NB-1001?
-
-Al preguntar el precio del Monitor LG UltraWide, ¿dice que no está disponible?
-
-Al preguntar el stock del NB-1007, cuyo valor es Si, ¿responde disponible?
-
-¿Cada respuesta indica el SKU del que salió el dato?
-
-¿Qué ocurre cuando el producto no existe?
-
-¿El chatbot evita inventar productos o características?
-```
-
-Cada una de estas preguntas tiene una respuesta correcta que podemos comprobar abriendo `catalogo_productos.xlsx`. Esa es la diferencia entre una validación manual y una impresión general de que la aplicación funciona.
+> [!NOTE]
+> **En nuestro caso de ejemplo**
+>
+> La lista de comprobación manual, entre otras preguntas:
+>
+> ```text
+> ¿Puedo consultar un producto por nombre?
+>
+> Al preguntar por notebooks, ¿aparecen también los cargados como Portatiles?
+>
+> Al preguntar por notebooks con 32 GB, ¿salen los cuatro correctos?
+>
+> ¿Queda fuera el NB-1003, que solo es ampliable a 32 GB?
+>
+> Al preguntar el precio del ThinkBook 14, ¿me advierte del conflicto en NB-1001?
+>
+> Al preguntar el precio del Monitor LG UltraWide, ¿dice que no está disponible?
+>
+> Al preguntar el stock del NB-1007, cuyo valor es Si, ¿responde disponible?
+>
+> ¿Cada respuesta indica el SKU del que salió el dato?
+>
+> ¿Qué ocurre cuando el producto no existe?
+>
+> ¿El chatbot evita inventar productos o características?
+> ```
+>
+> Cada una de estas preguntas tiene una respuesta correcta que podemos comprobar abriendo `catalogo_productos.xlsx`. Esa es la diferencia entre una validación manual y una impresión general de que la aplicación funciona.
 
 Esta validación permite detectar problemas que las verificaciones automáticas pueden no haber identificado, especialmente relacionados con interacción, presentación y experiencia de usuario.
 
-> **Las pruebas en verde no prueban que la aplicación funcione.** En la corrida de prueba del curso pasó tres veces seguidas: 95 de 95 pruebas con una aplicación que no respondía ninguna consulta, porque el modelo de lenguaje estaba simulado en todas las pruebas; 124 de 124 con dos regresiones visibles en la interfaz; y 174 de 174 con una interfaz web que ignoraba el filtro recién implementado. Las pruebas comprueban lo que el agente decidió probar, y el mismo agente escribió el código. Cuando una prueba falla, el agente también puede ajustar la prueba a su implementación en vez de corregir el código: revisa el diff de las pruebas, no solo su resultado.
+> **Las pruebas en verde no prueban que la aplicación funcione.** Todas las pruebas pueden pasar con una aplicación que no responde ninguna consulta, por ejemplo porque el modelo de lenguaje está simulado en todas ellas, o con una interfaz que ignora una funcionalidad recién implementada. Las pruebas comprueban lo que el agente decidió probar, y el mismo agente escribió el código. Cuando una prueba falla, el agente también puede ajustar la prueba a su implementación en vez de corregir el código: revisa el diff de las pruebas, no solo su resultado.
 
-Una comprobación que se suele pasar por alto: el código de producción no debe leer nada de `specs/`. En la corrida, una de las aplicaciones cargaba un esquema desde la carpeta de la Spec y dejó de arrancar cuando esa carpeta no estaba (módulo 12).
+Una comprobación que se suele pasar por alto: el código de producción no debe leer nada de `specs/`. Si lo hace, la aplicación deja de arrancar cuando esa carpeta no está, por ejemplo al entregarle el código a otro equipo (módulo 12).
 
 ## La implementación no termina el ciclo
 
@@ -227,7 +273,7 @@ Cuando la validación pasa, actualiza a mano el campo `Status` del encabezado de
 
 Al ejecutar y utilizar la aplicación pueden aparecer errores, comportamientos mejorables o nuevas necesidades.
 
-Por ejemplo, durante la validación de ProductChat podríamos descubrir que:
+Por ejemplo, durante la validación podríamos descubrir que:
 
 ```text
 La presentación de múltiples productos no es suficientemente clara.
@@ -238,12 +284,17 @@ Necesitamos mejorar la interfaz gráfica.
 
 Una determinada consulta no se interpreta correctamente.
 
-Aparece una nueva inconsistencia en la planilla que ninguna regla cubre.
+Aparece un caso en los datos que ninguna regla cubre.
 
 Queremos añadir una nueva funcionalidad.
 ```
 
-El quinto caso es el más probable en un proyecto como este, y también el que más fácilmente nos devuelve al Vibe Coding. Si la semana que viene alguien carga un producto con la RAM en gigabytes escritos con coma, la tentación es parchear el código de normalización. Lo correcto es añadir la regla a la Especificación y dejar que el cambio baje por el ciclo: es una regla de negocio nueva, no un error de implementación.
+El quinto caso es el que más fácilmente nos devuelve al Vibe Coding. La tentación es parchear el código; lo correcto es añadir la regla a la Especificación y dejar que el cambio baje por el ciclo, porque es una regla de negocio nueva, no un error de implementación.
+
+> [!NOTE]
+> **En nuestro caso de ejemplo**
+>
+> El quinto caso es el más probable: si la semana que viene alguien carga un producto con la RAM en gigabytes escritos con coma, la tentación es parchear el código de normalización. La regla nueva va primero a la Especificación.
 
 Aquí es importante distinguir entre **corregir una implementación incorrecta** y **cambiar lo que queremos construir**.
 

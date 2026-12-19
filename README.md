@@ -10,13 +10,15 @@ Material para un mini curso de **Spec Driven Development (SDD)** dirigido a estu
 - **Introducción a SDD (módulos 00 a 08):** el ciclo completo de SDD, desde las reglas del proyecto hasta el código.
 - **SDD — Tópicos avanzados (módulos 09 a 12):** lo que pasa cuando el producto ya existe y empieza a cambiar.
 
-## El caso
+## El caso de ejemplo
 
-Todo el curso trabaja sobre un único caso, que avanza módulo a módulo.
+Todo el curso trabaja sobre un único caso de ejemplo, que avanza módulo a módulo.
 
 **ProductChat** es un chatbot interno para **Distribuidora Andes**, una empresa que vende equipamiento informático. Su catálogo de productos y servicios vive en una planilla Excel mantenida a mano, con SKU duplicados que se contradicen, categorías escritas de trece formas distintas, atributos sin unidad estable, precios que a veces son texto y datos escondidos en columnas de observaciones. Nadie va a limpiarla antes de construir el chatbot.
 
 Ese desorden no es casual. Es lo que obliga a que la especificación decida cosas que una especificación sobre datos limpios nunca tendría que decidir, y es el hilo que atraviesa los trece módulos. En la segunda parte, el mismo catálogo sigue produciendo los casos difíciles: un precio en el límite exacto de un filtro, un parche de stock que oculta productos disponibles, dos capacidades que interpretan distinto el mismo SKU duplicado.
+
+**Cómo leer cada módulo.** Todo el material tiene dos partes: el método y un caso de ejemplo, ProductChat, que se desarrolla de módulo en módulo. Cada módulo explica primero un paso del método, con una plantilla de prompt que sirve para cualquier proyecto. Después, un bloque destacado en azul, titulado **En nuestro caso de ejemplo**, aplica ese paso a ProductChat, con el prompt completo y la forma de comprobar el resultado. Esos bloques no son parte del método: si solo quieres el método, puedes saltártelos; si haces el curso, léelos y ejecútalos.
 
 ## Índice
 
@@ -25,7 +27,7 @@ Ese desorden no es casual. Es lo que obliga a que la especificación decida cosa
 | Módulo | Contenido |
 |---|---|
 | [`00-Entorno_de_trabajo.md`](00-Entorno_de_trabajo.md) | Las dos capas, instalación de uv y Spec Kit 1.4.0, creación del proyecto |
-| [`01-SDD.md`](01-SDD.md) | Qué es SDD, SDD frente a Vibe Coding, el caso del curso, vocabulario y contrato de prompt |
+| [`01-SDD.md`](01-SDD.md) | Qué es SDD, SDD frente a Vibe Coding, el caso de ejemplo, vocabulario y contrato de prompt |
 | [`02-Constitución.md`](02-Constitución.md) | Etapa 1: las reglas permanentes del proyecto |
 | [`03-Especificación.md`](03-Especificación.md) | Etapa 2: qué debe hacer el producto. Incluye la puerta Clarify |
 | [`04-Plan.md`](04-Plan.md) | Etapa 3: cómo se va a construir |
@@ -49,6 +51,7 @@ Ese desorden no es casual. Es lo que obliga a que la especificación decida cosa
 |---|---|
 | [`A-Mini_manual_de_Git.md`](A-Mini_manual_de_Git.md) | Los comandos de Git que usa el curso, con ejemplos de ProductChat, convenciones y cómo deshacer errores |
 | [`B-SDD_en_equipo.md`](B-SDD_en_equipo.md) | Reglas y prácticas para aplicar SDD en grupo: acuerdo de equipo, coordinación de Specs entre computadores, agentes distintos, roles, revisión de Specs, puerta de integración y qué hacer cuando no todos usan SDD |
+| [`C-Claude_Code_y_Codex.md`](C-Claude_Code_y_Codex.md) | Lo que se observó al recorrer el curso completo con Claude Code y con Codex: volumen, tiempos, validación y límites de la comparación |
 
 Los módulos están pensados para leerse en orden. El `01` contiene el vocabulario y el contrato de prompt que usan todos los demás, así que conviene no saltárselo. La segunda parte parte de un ProductChat ya implementado al terminar la primera.
 
@@ -76,7 +79,7 @@ Todos los prompts del curso declaran cinco cosas: **rol**, **contexto** del caso
 
 Hay una sola excepción, y es deliberada: `10.1` representa el pedido urgente sin método que produce un drift, y lo dice en su primera línea.
 
-El número de cada prompt indica el módulo donde se usa y su orden dentro de él: `03.2-clarify.txt` es el segundo prompt del módulo 03. Los módulos reproducen cada prompt completo, pero la versión de referencia es siempre el archivo en `prompts/`.
+El número de cada prompt indica el módulo donde se usa y su orden dentro de él: `03.2-clarify.txt` es el segundo prompt del módulo 03. Los módulos reproducen cada prompt completo dentro de los bloques del caso de ejemplo, junto a una plantilla genérica para adaptarlo a otro proyecto, pero la versión de referencia es siempre el archivo en `prompts/`.
 
 | Prompt | Módulo | Para qué |
 |---|---|---|
